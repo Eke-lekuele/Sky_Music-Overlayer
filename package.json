@@ -1,0 +1,69 @@
+{
+  "name": "sky-music-overlayer",
+  "version": "0.7.0",
+  "description": "Sky Music Overlayer — a desktop music overlayer app",
+  "author": "Sky Music Overlayer",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:dev": "vite build --mode development",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "desktop": "concurrently -k \"vite --port 8080\" \"wait-on http-get://localhost:8080 && cross-env VITE_DEV_SERVER_URL=http://localhost:8080 electron .\"",
+    "dist": "vite build && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.sky.overlayer",
+    "productName": "Sky Music Overlayer",
+    "icon": "build/icon.ico",
+    "artifactName": "Sky-Music-Overlayer-v${version}.exe",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "dist/sky/**/*",
+      "electron/main.cjs",
+      "electron/preload.cjs"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    },
+    "electronLanguages": [
+      "es",
+      "en-US"
+    ]
+  },
+  "dependencies": {
+    "koffi": "3.3.8"
+  },
+  "devDependencies": {
+    "@dyad-sh/react-vite-component-tagger": "^0.9.0",
+    "@eslint/js": "^9.9.0",
+    "@types/node": "^22.5.5",
+    "@types/react": "^19.2.8",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react-swc": "^4.3.0",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "eslint": "^9.9.0",
+    "eslint-plugin-react-hooks": "^5.1.0-rc.0",
+    "eslint-plugin-react-refresh": "^0.4.9",
+    "globals": "^15.9.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "react-router-dom": "^6.30.4",
+    "typescript": "^5.5.3",
+    "typescript-eslint": "^8.0.1",
+    "vite": "^8.0.0",
+    "vitest": "^5.1.2",
+    "wait-on": "^9.5.1"
+  }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sky Music Overlayer</title><meta name="description" content="Sky sheet overlay and practice simulator with real instruments, visual guide, library and shortcuts."><link rel="stylesheet" href="app.css"></head>
+<body>
+<div id="stage"><svg id="path"><g id="pathG"></g></svg><div id="grid"></div><canvas id="meterCanvas"></canvas><div id="count" hidden></div><div id="editBar" hidden><span data-i18n="dragHelp"></span><button id="editConfirm2" class="primary" data-i18n="dragConfirm"></button><button id="editCancel2" data-i18n="dragCancel"></button></div><div id="status" aria-live="polite"></div></div>
+<main id="panel">
+<div class="corner"><select id="lang" aria-label="Language"><option value="es">Español</option><option value="en">English</option></select></div>
+<header><h1 class="title">Sky Music<span class="dash">-</span><span class="ul-word">Overlayer<svg class="handline" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M13 9 Q 70 1.8, 127 9"/></svg></span></h1></header>
+<div id="mainView">
+<nav role="tablist"><button role="tab" aria-selected="true" aria-controls="player" id="tab-player" data-i18n="tabPlayer"></button><button role="tab" aria-selected="false" aria-controls="customize" id="tab-customize" data-i18n="tabCustomize"></button><button role="tab" aria-selected="false" aria-controls="shortcuts" id="tab-shortcuts" data-i18n="tabShortcuts"></button></nav>
+<section id="player" role="tabpanel">
+<button id="openLibrary" class="songcard"><span class="songname" id="songName"></span><span class="songmeta" id="songInfo"></span><span class="songcta" data-i18n="openLibrary"></span></button>
+<label for="instrument" data-i18n="instrument"></label><select id="instrument"></select><div class="notice" id="percNote" data-i18n="percNote" hidden></div>
+<div class="row"><div class="playwrap"><button class="primary" id="play"></button><button id="playMenuBtn" aria-haspopup="true" aria-expanded="false" aria-label="Options"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div id="playMenu" role="menu" hidden><button role="menuitemcheckbox" id="optSound" aria-checked="false"><span class="tick">✓</span><span data-i18n="sound"></span></button><button role="menuitemcheckbox" id="optRepeat" aria-checked="false"><span class="tick">✓</span><span data-i18n="repeat"></span></button></div></div><button id="stop" data-i18n="stop"></button></div>
+<div class="tlwrap" id="tlwrap"><input id="timeline" type="range" min="0" max="10000" step="1" value="0" aria-label="Timeline"><div class="loopmark a" id="markA"><span class="lm-letter"><b></b></span><i></i></div><div class="loopmark b" id="markB"><span class="lm-letter"><b></b></span><i></i></div></div><div class="times"><span id="elapsed">0:00</span><span id="duration">0:10</span></div>
+<label class="check big"><input id="visible" type="checkbox"> <span data-i18n="visible"></span></label>
+<label class="check"><input id="input" type="checkbox"> <span data-i18n="input"></span></label><label class="check"><input id="inputSound" type="checkbox"> <span data-i18n="inputSound"></span></label><label class="check"><input id="notesPress" type="checkbox"> <span data-i18n="notesPress"></span></label>
+<div class="practicebox"><label class="check practice-main"><input id="practice" type="checkbox"> <span data-i18n="practice"></span></label><label class="check strict"><input id="practiceStrict" type="checkbox"> <span data-i18n="practiceStrict" data-i18n-title="practiceStrictTip"></span></label></div>
+<label for="countdown"><span data-i18n="countdown"></span> <span class="value" id="countdownV"></span></label><input type="range" id="countdown" min="0" max="10" step="0.5">
+<label for="volume"><span data-i18n="volume"></span> <span class="value" id="volumeV"></span></label><input type="range" id="volume" min="0" max="1" step="0.05">
+<label for="speed"><span data-i18n="speed"></span> <span class="value" id="speedV"></span></label><input type="range" id="speed" min="0" max="200" step="1">
+<label for="lead"><span data-i18n="lead"></span> <span class="value" id="leadV"></span></label><input type="range" id="lead" min="0" max="200" step="1">
+<label for="latency"><span data-i18n="latency"></span> <span class="value" id="latencyV"></span></label><input type="range" id="latency" min="-300" max="300" step="5">
+</section>
+<section id="customize" role="tabpanel" hidden>
+<div id="displayRow" hidden><label for="overlayDisplay" data-i18n="overlayDisplay"></label><select id="overlayDisplay"></select></div>
+<label for="layout" data-i18n="layout"></label><select id="layout"><option value="auto" data-i18n="layoutAuto"></option><option value="xbox" data-i18n="layoutXbox"></option><option value="xbox2" data-i18n="layoutXbox2"></option><option value="kb1" data-i18n="layoutKb"></option></select>
+<label for="size"><span data-i18n="size"></span> <span class="value" id="sizeV"></span></label><input type="range" id="size" min="10" max="500" step="1">
+<label for="gap"><span data-i18n="gap"></span> <span class="value" id="gapV"></span></label><input type="range" id="gap" min="-90" max="500" step="1">
+<label for="top"><span data-i18n="top"></span> <span class="value" id="topV"></span></label><input type="range" id="top" min="-100" max="150" step="0.5">
+<label for="offX"><span data-i18n="offX"></span> <span class="value" id="offXV"></span></label><input type="range" id="offX" min="-150" max="150" step="0.5">
+<label for="op"><span data-i18n="op"></span> <span class="value" id="opV"></span></label><input type="range" id="op" min="0.05" max="1" step="0.05">
+<label class="check"><input type="checkbox" id="ghost"> <span data-i18n="ghost"></span></label><label class="check"><input type="checkbox" id="line"> <span data-i18n="line"></span></label>
+<label class="check"><input type="checkbox" id="meter"> <span data-i18n="meter"></span></label>
+<label for="meterSize"><span data-i18n="meterSize"></span> <span class="value" id="meterSizeV"></span></label><input type="range" id="meterSize" min="40" max="250" step="1">
+<h2 data-i18n="colors"></h2>
+<div class="colors"><label><span data-i18n="singleColor"></span><input type="color" id="singleColor"></label><label><span data-i18n="chordColor"></span> 1<input type="color" id="chord0"></label><label><span data-i18n="chordColor"></span> 2<input type="color" id="chord1"></label><label><span data-i18n="chordColor"></span> 3<input type="color" id="chord2"></label></div>
+<label for="chordWindow"><span data-i18n="chordWindow"></span> <span class="value" id="chordWindowV"></span></label><input type="range" id="chordWindow" min="0" max="200" step="5">
+<h2 data-i18n="perKey"></h2>
+<div class="row"><button id="editStart" data-i18n="dragStart"></button></div>
+<div class="row" id="editRow" hidden><button id="editConfirm" class="primary" data-i18n="dragConfirm"></button><button id="editCancel" data-i18n="dragCancel"></button></div>
+<label for="selectedKey" data-i18n="key"></label><select id="selectedKey"></select>
+<div class="coords"><div><label for="keyX" data-i18n="keyX"></label><input id="keyX" type="number" step="0.1"></div><div><label for="keyY" data-i18n="keyY"></label><input id="keyY" type="number" step="0.1"></div></div>
+<label for="pitch" data-i18n="pitch"></label><select id="pitch"></select>
+<div class="row"><button id="resetKey" data-i18n="resetKey"></button><button id="resetLayout" data-i18n="resetLayout"></button></div>
+</section>
+<section id="shortcuts" role="tabpanel" hidden>
+<div class="notice" data-i18n="scHelp"></div>
+<label for="shortcut-play" data-i18n="scPlay"></label><input id="shortcut-play" type="text" readonly>
+<label for="shortcut-stop" data-i18n="scStop"></label><input id="shortcut-stop" type="text" readonly>
+<label for="shortcut-toggle" data-i18n="scToggle"></label><input id="shortcut-toggle" type="text" readonly>
+<label for="shortcut-edit" data-i18n="scEdit"></label><input id="shortcut-edit" type="text" readonly>
+<label for="shortcut-clickthrough" data-i18n="notesPress"></label><input id="shortcut-clickthrough" type="text" readonly>
+<div class="row"><button id="resetShortcuts" data-i18n="resetShortcuts"></button></div><div id="shortcutStatus" class="notice" role="status"></div>
+</section>
+</div>
+<div id="libraryView" hidden>
+<button id="closeLibrary" class="link" data-i18n="back"></button>
+<h2 class="big" data-i18n="libraryTitle"></h2>
+<input type="search" id="libSearch" data-i18n-ph="search">
+<div class="chips" id="libCats"><button data-cat="all" data-i18n="catAll"></button><button data-cat="examples" data-i18n="catExamples"></button><button data-cat="mine" data-i18n="catMine"></button><button data-cat="official" data-i18n="catOfficial"></button><button data-cat="fav" data-i18n="catFav"></button></div>
+<select id="libStars" aria-label="Dificultad"><option value="0" data-i18n="allStars"></option><option value="1">★</option><option value="2">★★</option><option value="3">★★★</option><option value="4">★★★★</option></select>
+<label class="filebtn"><span data-i18n="importSong"></span><input type="file" id="file" accept=".json,.txt,.skysheet" multiple></label>
+<div class="notice" id="libMsg" data-i18n="libraryHint"></div>
+<div id="libList"></div>
+</div>
+<div id="confirmReset" class="modal" role="dialog" aria-modal="true" hidden><div class="modalbox"><p data-i18n="resetConfirm"></p><div class="row"><button id="resetYes" class="primary" data-i18n="confirmYes"></button><button id="resetNo" data-i18n="confirmNo"></button></div></div></div>
+</main>
+<div id="tlZoom" class="modal" role="dialog" aria-modal="true" hidden><div class="modalbox tlzbox"><div class="tlzwrap" id="tlzWrap"><canvas id="tlzCanvas"></canvas><div class="loopmark a" id="zMarkA"><span class="lm-letter"><b></b></span><i></i></div><div class="loopmark b" id="zMarkB"><span class="lm-letter"><b></b></span><i></i></div></div></div></div>
+<script src="core.js"></script><script src="js/state.js"></script><script src="js/audio.js"></script><script src="js/controls.js"></script><script src="js/practice.js"></script><script src="js/meter.js"></script><script src="js/timeline.js"></script><script src="js/stage.js"></script><script src="js/panel.js"></script><script src="js/library.js"></script><script src="js/main.js"></script>
+</body></html>
