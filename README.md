@@ -36,7 +36,7 @@ This app only shows an overlay that helps you, by your own means, play or practi
 
 
 
-There is an explanatory video uploaded on YouTube that further explains how the app works and different scenarios in which you may use it, on my main [channel](youtube.com/@ekelekuele/videos)
+There is an explanatory video uploaded on YouTube that further explains how the app works and different scenarios in which you may use it, on my main [channel](https://www.youtube.com/@ekelekuele/videos)
 
 ![LOGO](https://github.com/Eke-lekuele/Sky_Music-Overlayer/blob/main/build/preview.png)
 ![LOGO](https://github.com/Eke-lekuele/Sky_Music-Overlayer/blob/main/build/preview%202.png)
