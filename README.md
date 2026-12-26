@@ -1,8 +1,8 @@
-Hi there, I am Eke, an ordinary player of Sky: COTL that loves the way you play music in-game, with all the instructions, the star guiding you to each note, and basically all about this system. This is my way of helping the community in Sky, by letting everyone play whatever we want, however we want, either in the game, or as if we were playing music in the game itself.
+#### Hi there, I am Eke, an ordinary player of Sky: COTL that loves the way you play music in-game, with all the instructions, the star guiding you to each note, and basically all about this system. This is my way of helping the community in Sky, by letting everyone play whatever we want, however we want, either in the game, or as if we were playing music in the game itself.
 
 
 
-What is this?
+## What is this?
 
 
 What you have here is an app that has the ability to launch an overlay on top of other applications, with the layout of the original Sky game music instruments, so you can receive in real time feedback about any music sheets you want to play, directly on top of the game.
@@ -36,11 +36,12 @@ This app only shows an overlay that helps you, by your own means, play or practi
 
 
 
-There is an explanatory video uploaded on YouTube that further explains how the app works and different scenarios in which you may use it, on my main channel: youtube.com/@ekelekuele/videos
+There is an explanatory video uploaded on YouTube that further explains how the app works and different scenarios in which you may use it, on my main [channel](youtube.com/@ekelekuele/videos)
 
+![LOGO](https://github.com/Eke-lekuele/Sky_Music-Overlayer/blob/main/build/preview.png)
+![LOGO](https://github.com/Eke-lekuele/Sky_Music-Overlayer/blob/main/build/preview%202.png)
 
-
-Why did you make this?
+## Why did you make this?
 
 
 One day, I realised that I really wanted to play other music sheets (yeah, you already know it was Howl's moving castle main theme), in the game, natively within the same game's sheets system, although to me that would have been impossible.
@@ -57,9 +58,12 @@ As a summary, I needed an app that actually let me practice or play directly, in
 
 
 
-How is this different to other musical apps/webs aimed for Sky players?
+## How is this different to other musical apps/webs aimed for Sky players?
 
 
 This is completely different to any other web or app that I know of, since not only it features a playing system thoroughly made to match the original, but it also features Xbox or (soon) PS5 controller inputs and layouts, which other apps also lack.
 This is not a mere music practice tool.
 The Overlayer lets you play on your own while the game is set as background, which means you also play inside the game with the same inputs, making your Sky character actually play the songs you want in real time, right there, right then.
+
+
+![LOGO](https://github.com/Eke-lekuele/Sky_Music-Overlayer/blob/main/build/readme.png)
